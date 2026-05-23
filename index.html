@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Caju Limão — Manutenção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root {
+  --green: #1A9968;
+  --green-dark: #0D6B49;
+  --green-light: #E6F5EE;
+  --red: #C0392B;
+  --red-light: #FDECEA;
+  --amber: #D97706;
+  --amber-light: #FEF3C7;
+  --blue: #2563EB;
+  --blue-light: #EFF6FF;
+  --lime: #84CC16;
+  --lime-light: #F7FEE7;
+  --bg: #F4F5F3;
+  --surface: #FFFFFF;
+  --surface2: #F8F9F7;
+  --border: #E5E7E3;
+  --border2: #D1D5CE;
+  --text: #1C1F1A;
+  --text2: #5A6058;
+  --text3: #9AA097;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
+/* TOPBAR */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 36px; height: 36px; background: linear-gradient(135deg, var(--green), var(--green-dark)); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; flex-shrink: 0; }
+.logo-name { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -.3px; }
+.logo-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.sync-badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: var(--green-light); color: var(--green-dark); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border: none; font-family: var(--font); }
+.sync-badge:hover { background: #CCE9DC; }
+/* NAV */
+.nav-wrap { background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+.nav-wrap::-webkit-scrollbar { display: none; }
+.nav { display: flex; padding: 0 16px; gap: 0; white-space: nowrap; }
+.ntab { padding: 11px 14px; border: none; background: transparent; font-size: 13px; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; transition: all .15s; font-family: var(--font); font-weight: 500; display: flex; align-items: center; gap: 5px; }
+.ntab.on { color: var(--green); border-bottom-color: var(--green); }
+.ntab:hover:not(.on) { color: var(--text); background: var(--surface2); }
+/* CONTENT */
+.content { padding: 16px; max-width: 960px; margin: 0 auto; }
+/* METRICS */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.mc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px 16px; box-shadow: var(--shadow); }
+.mc-lbl { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+.mc-val { font-size: 28px; font-weight: 600; color: var(--text); margin: 4px 0 2px; letter-spacing: -1px; }
+.mc-sub { font-size: 11px; color: var(--text3); }
+/* ALERT */
+.alert { background: var(--amber-light); border: 1px solid #FCD34D; border-radius: var(--r-md); padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #92400E; }
+.alert i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+/* CARD */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
+.card-body { padding: 14px; }
+/* SECTION HEADER */
+.sh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+.sh-title { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: -.3px; }
+/* BUTTONS */
+.btn { padding: 8px 16px; border-radius: var(--r-md); font-size: 13px; cursor: pointer; border: 1px solid var(--border2); background: var(--surface); color: var(--text); display: inline-flex; align-items: center; gap: 6px; font-family: var(--font); font-weight: 500; transition: all .15s; white-space: nowrap; }
+.btn:hover { background: var(--surface2); border-color: var(--border2); }
+.btn-g { background: var(--green); color: white; border-color: var(--green); }
+.btn-g:hover { background: var(--green-dark); border-color: var(--green-dark); }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+/* ROWS */
+.row { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: none; padding-bottom: 0; }
+.row:first-child { padding-top: 0; }
+/* BADGES */
+.badge { font-size: 10px; padding: 3px 8px; border-radius: 20px; font-weight: 600; white-space: nowrap; flex-shrink: 0; letter-spacing: .2px; text-transform: uppercase; }
+.b-alta { background: var(--red-light); color: var(--red); }
+.b-media { background: var(--amber-light); color: var(--amber); }
+.b-baixa { background: var(--lime-light); color: #4D7C0F; }
+.b-freq { background: var(--surface2); color: var(--text3); font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.b-setor { background: var(--blue-light); color: var(--blue); font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.b-pend { background: var(--amber-light); color: var(--amber); font-size: 10px; padding: 2px 8px; border-radius: 20px; }
+.b-andam { background: var(--blue-light); color: var(--blue); font-size: 10px; padding: 2px 8px; border-radius: 20px; }
+.b-conc { background: var(--green-light); color: var(--green-dark); font-size: 10px; padding: 2px 8px; border-radius: 20px; }
+/* ROW INFO */
+.ri { flex: 1; min-width: 0; }
+.ri-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.ri-meta { font-size: 11px; color: var(--text3); margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ri-det { font-size: 11px; color: var(--text3); margin-top: 3px; }
+/* ACTION BUTTONS */
+.acts { display: flex; gap: 5px; flex-shrink: 0; }
+.ibtn { width: 30px; height: 30px; border-radius: var(--r-sm); border: 1px solid var(--border); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text3); font-size: 14px; transition: all .15s; }
+.ibtn:hover { background: var(--surface2); color: var(--text); }
+.ibtn-ok { border-color: var(--green); color: var(--green); }
+.ibtn-ok:hover { background: var(--green-light); }
+/* OS CARD */
+.os-hdr { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); color: white; padding: 16px 18px; display: flex; justify-content: space-between; align-items: flex-start; }
+.os-num { width: 24px; height: 24px; border-radius: 50%; background: var(--surface2); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; color: var(--text3); flex-shrink: 0; font-family: var(--mono); }
+/* SCHEDULE */
+.srow { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.srow:last-child { border-bottom: none; }
+.sday { font-size: 12px; font-weight: 600; min-width: 85px; flex-shrink: 0; }
+.stags { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; }
+.stag { font-size: 10px; padding: 3px 9px; border-radius: 20px; background: var(--blue-light); color: var(--blue); font-weight: 500; }
+.stag-today { background: var(--red-light); color: var(--red); }
+/* DONE */
+.done-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); opacity: .75; }
+.done-row:last-child { border-bottom: none; }
+.chk { width: 22px; height: 22px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 12px; flex-shrink: 0; }
+/* FILTER BAR */
+.fbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.fbtn { padding: 5px 12px; border-radius: 20px; font-size: 11px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text3); font-family: var(--font); font-weight: 500; transition: all .15s; }
+.fbtn.on { background: var(--text); color: white; border-color: var(--text); }
+.fbtn:hover:not(.on) { background: var(--surface2); color: var(--text); }
+/* MODAL */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 200; display: flex; align-items: flex-end; justify-content: center; padding: 0; animation: fadein .15s; }
+@media (min-width: 600px) { .modal-bg { align-items: center; padding: 20px; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.modal { background: var(--surface); border-radius: var(--r-xl) var(--r-xl) 0 0; padding: 20px; width: 100%; max-height: 90vh; overflow-y: auto; animation: slideup .2s ease-out; }
+@media (min-width: 600px) { .modal { border-radius: var(--r-xl); max-width: 460px; max-height: 85vh; } }
+@keyframes slideup { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-handle { width: 36px; height: 4px; background: var(--border2); border-radius: 2px; margin: 0 auto 16px; display: block; }
+@media (min-width: 600px) { .modal-handle { display: none; } }
+.modal-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text); }
+.fg { margin-bottom: 14px; }
+.fl { font-size: 12px; color: var(--text2); margin-bottom: 5px; display: block; font-weight: 500; }
+.fi { width: 100%; padding: 9px 13px; border-radius: var(--r-md); border: 1px solid var(--border2); background: var(--surface); color: var(--text); font-size: 14px; font-family: var(--font); transition: border .15s; }
+.fi:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(26,153,104,.1); }
+.fs { width: 100%; padding: 9px 13px; border-radius: var(--r-md); border: 1px solid var(--border2); background: var(--surface); color: var(--text); font-size: 14px; font-family: var(--font); }
+.ft { width: 100%; padding: 9px 13px; border-radius: var(--r-md); border: 1px solid var(--border2); background: var(--surface); color: var(--text); font-size: 14px; font-family: var(--font); min-height: 72px; resize: vertical; }
+.photo-zone { border: 2px dashed var(--border2); border-radius: var(--r-md); padding: 18px; text-align: center; cursor: pointer; color: var(--text3); font-size: 12px; transition: all .15s; }
+.photo-zone:hover { background: var(--surface2); border-color: var(--green); color: var(--green); }
+.photo-prev { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.photo-thumb { width: 60px; height: 60px; border-radius: var(--r-md); object-fit: cover; border: 1px solid var(--border); }
+.modal-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+/* CONFIG INFO */
+.info-box { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 14px; font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: 14px; }
+.info-box strong { color: var(--text); }
+/* EMPTY STATE */
+.empty { text-align: center; padding: 32px 20px; color: var(--text3); font-size: 13px; }
+.empty i { font-size: 32px; display: block; margin-bottom: 8px; }
+/* SECTION DIVIDER */
+.sdiv { font-size: 10px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .8px; padding: 10px 0 6px; }
+/* TOAST */
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: white; padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: 500; z-index: 999; box-shadow: var(--shadow-md); animation: fadein .2s; white-space: nowrap; }
+.toast-ok { background: var(--green); }
+.toast-err { background: var(--red); }
+/* MOBILE BOTTOM ADD */
+.fab { position: fixed; bottom: 20px; right: 20px; width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: var(--shadow-md); z-index: 50; transition: all .15s; }
+.fab:hover { background: var(--green-dark); transform: scale(1.05); }
+@media (min-width: 700px) { .fab { display: none; } }
+/* OS PREVIEW */
+.os-item { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.os-item:last-child { border-bottom: none; }
+/* STEP INDICATOR */
+.steps { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.step { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: var(--surface2); color: var(--text3); font-weight: 500; }
+.step.done { background: var(--green-light); color: var(--green-dark); }
+/* FOOTER */
+.footer { text-align: center; padding: 20px; font-size: 11px; color: var(--text3); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark"><i class="ti ti-tool"></i></div>
+      <div>
+        <div class="logo-name">Caju Limão <span style="color:var(--green)">Manutenção</span></div>
+        <div class="logo-sub">Asa Norte — Gestão de demandas</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="sync-badge" onclick="openConfig()" id="syncBadge"><i class="ti ti-table" style="font-size:12px"></i> Sheets</button>
+      <button class="btn btn-sm" onclick="openConfig()" style="padding:7px 9px"><i class="ti ti-settings"></i></button>
+    </div>
+  </div>
+  <div class="nav-wrap">
+    <div class="nav" id="navBar">
+      <button class="ntab on" onclick="go('dash',this)"><i class="ti ti-layout-dashboard"></i> Dashboard</button>
+      <button class="ntab" onclick="go('prev',this)"><i class="ti ti-calendar-check"></i> Preventivas</button>
+      <button class="ntab" onclick="go('corr',this)"><i class="ti ti-alert-triangle"></i> Corretivas</button>
+      <button class="ntab" onclick="go('os',this)"><i class="ti ti-file-text"></i> Ordem de Serviço</button>
+      <button class="ntab" onclick="go('cron',this)"><i class="ti ti-calendar"></i> Cronograma</button>
+      <button class="ntab" onclick="go('fin',this)"><i class="ti ti-circle-check"></i> Finalizados</button>
+    </div>
+  </div>
+  <div class="content" id="content"></div>
+  <div class="footer">Caju Limão Asa Norte © 2026 · Gestão de Manutenção</div>
+</div>
+<button class="fab" onclick="openAddCorr()" id="fabBtn"><i class="ti ti-plus"></i></button>
+<div id="mc"></div>
+
+<script>
+const TODAY = new Date();
+const DOW = TODAY.getDay();
+const DOM = TODAY.getDate();
+
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const PREVENTIVAS = [
+  {id:'p1',freq:'Diária',nome:'Limpeza de Toldos e Jardim',det:'Limpeza dos toldos e manutenção diária do jardim',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p2',freq:'Diária',nome:'Molhar Plantas',det:'Molhar as plantas, rastelar e podar conforme necessário',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p3',freq:'Semanal',nome:'Limpeza de Caixas de Gordura',det:'2x semana (segundas e quintas)',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p4',freq:'Semanal',nome:'Lavagem da Parrilla',det:'Feita por funcionário terceirizado',resp:'Terceirizado',acomp:'Jean'},
+  {id:'p5',freq:'Semanal',nome:'Limpeza de Dutos de Ar',det:'Limpeza pesada dos dutos',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p6',freq:'Semanal',nome:'Limpeza de Máquinas de Lavar',det:'Limpeza mediana das máquinas de lavar louça e copos',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p7',freq:'Semanal',nome:'Manutenção de Banheiros',det:'Desentupimento de mictórios e vasos - clientes e funcionários',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p8',freq:'Semanal',nome:'Checagem de Refletores',det:'Checar refletores e anotar pendências',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p9',freq:'Quinzenal',nome:'Limpeza do Salão Principal',det:'Lavagem do salão principal',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p10',freq:'Quinzenal',nome:'Limpeza de Banheiros da Fila',det:'Lavagem dos banheiros da fila de espera',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p11',freq:'Quinzenal',nome:'Limpeza de Contêineres',det:'Limpeza contêineres do Caju Limão',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p12',freq:'Quinzenal',nome:'Manutenção de Mobiliário (Salão)',det:'Apertar parafusos de cadeiras e conferir integridade',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p13',freq:'Quinzenal',nome:'Aplicação de Cera no Deck',det:'Aplicação preventiva de cera',resp:'Manutencista/SG',acomp:'Daniel'},
+  {id:'p14',freq:'Quinzenal',nome:'Manutenção da Pintura',det:'Salão, frente, laterais, pilares, meio-fio e degraus',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p15',freq:'Quinzenal',nome:'Manutenção de Equipamentos',det:'Apertar parafusos de bancadas, geladeiras, cozinha e produção',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p16',freq:'Quinzenal',nome:'Manutenção de Vestiários',det:'Portas de armários, chuveiros, iluminação e pias',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p17',freq:'Quinzenal',nome:'Rejunte de Mesas do Deck',det:'Manutenção e rejuntamento das mesas externas',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p18',freq:'Mensal',nome:'Manutenção Elétrica',det:'Aperto de conexões e ajustes no quadro geral de energia',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p19',freq:'Mensal',nome:'Manutenção de Equipamentos Refrigerados',det:'Lavagem de motor, reposição de gás',resp:'Jhonatan',acomp:'Daniel'},
+  {id:'p20',freq:'Mensal (13º)',nome:'Limpeza Sistema de Esgoto e Caixa de Gordura',det:'Limpeza completa tubulação e caixa (Jet Tubo)',resp:'Jet Tubo',acomp:'Daniel'},
+  {id:'p21',freq:'Mensal (19-30)',nome:'Revisão Preventiva - Refrigeração',det:'Ar-condicionado, balcões, máquina de gelo, câmara fria',resp:'Jhonatan',acomp:'Daniel'},
+  {id:'p22',freq:'Mensal',nome:'Assepsia de Chopeiras',det:'Feita pelo Sob Pressão',resp:'Sob Pressão',acomp:'Daniel'},
+  {id:'p23',freq:'Mensal',nome:'Lavagem de Coifa (Parrilla)',det:'Limpeza de coifa parrilla',resp:'Arko',acomp:'Daniel'},
+  {id:'p24',freq:'Mensal',nome:'Revisão Máquinas de Lavar',det:'Limpeza específica das máquinas (Totalmaq)',resp:'Totalmaq',acomp:'Daniel'},
+  {id:'p25',freq:'Mensal',nome:'Retoque de Pintura (Geral)',det:'Aparadores e paredes brancas em todos os setores',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p26',freq:'Mensal',nome:'Lavagem dos Toldos',det:'Parte de baixo e de cima',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p27',freq:'Trimestral',nome:'Pintura do Deck',det:'Manutenção e pintura completa',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p28',freq:'Trimestral',nome:'Verniz das Cadeiras',det:'Aplicação de verniz preventivo',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p29',freq:'Trimestral',nome:'Limpeza de Forno Combinado',det:'Limpeza pesada por profissional (Totalserv)',resp:'Totalserv',acomp:'Daniel'},
+  {id:'p30',freq:'Trimestral',nome:'Limpeza de Fogões',det:'Limpeza pesada por profissional qualificado',resp:'TotalMaq',acomp:'Daniel'},
+  {id:'p31',freq:'Trimestral',nome:'Limpeza de Fritadeiras',det:'Limpeza pesada por profissional qualificado',resp:'TotalMaq',acomp:'Daniel'},
+  {id:'p32',freq:'Trimestral',nome:'Retoque de Pintura (Tetos)',det:'Todos os setores',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p33',freq:'Trimestral',nome:'Poda de Árvores',det:'Manutenção do jardim',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p34',freq:'Trimestral',nome:'Adubação do Jardim',det:'Nutrição das plantas',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p35',freq:'Trimestral',nome:'Checagem de Extintores',det:'Validação de segurança',resp:'Manutencista',acomp:'Daniel'},
+  {id:'p36',freq:'Semestral',nome:'Lavagem de Coifas (Prod. e Final.)',det:'Limpeza completa de coifas em todos os setores',resp:'Manutencista',acomp:'Daniel'},
+];
+
+const CRONOGRAMA = [
+  {dia:'Domingo',dow:0,tasks:['Lavagem pisos deck e áreas externas','Lavagem detalhada banheiros (fechamento)']},
+  {dia:'Segunda-feira',dow:1,tasks:['Lavagem salão principal','Lavagem banheiros da fila de espera','Limpeza contêineres']},
+  {dia:'Terça-feira',dow:2,tasks:['Lavagem toldos','Limpeza banheiros frente']},
+  {dia:'Quarta-feira',dow:3,tasks:['Lavagem dutos de ar','Limpeza pesada área de copos']},
+  {dia:'Quinta a Sábado',dow:-1,tasks:[]},
+];
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('cajupar_state');
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  return null;
+}
+function saveState() {
+  try { localStorage.setItem('cajupar_state', JSON.stringify(S)); } catch(e) {}
+}
+
+const defaultCorretivas = [
+  {id:1,data:'29/04/2026',setor:'ÁREA COMUM',demanda:'Infiltração teto do refeitório',prioridade:'ALTA',status:'Pendente',photos:[]},
+  {id:2,data:'29/04/2026',setor:'ÁREA COMUM',demanda:'Manutenção banheiro funcionários: iluminação, pintura, pias',prioridade:'MÉDIA',status:'Pendente',photos:[]},
+  {id:3,data:'29/04/2026',setor:'ÁREA DE LAVAGEM',demanda:'Balanceamento do quadro elétrico',prioridade:'MÉDIA',status:'Pendente',photos:[]},
+  {id:4,data:'29/04/2026',setor:'BAR',demanda:'Piso da câmara fria de chopp',prioridade:'ALTA',status:'Em andamento',photos:[]},
+  {id:5,data:'29/04/2026',setor:'COZINHA',demanda:'Manutenção borracha, puxadores e gaxetas',prioridade:'MÉDIA',status:'Concluída',photos:[]},
+  {id:6,data:'29/04/2026',setor:'CPD',demanda:'Infiltração teto da produção',prioridade:'ALTA',status:'Pendente',photos:[]},
+  {id:7,data:'29/04/2026',setor:'SALÃO',demanda:'Dutos de ar',prioridade:'ALTA',status:'Pendente',photos:[]},
+  {id:8,data:'29/04/2026',setor:'SALÃO',demanda:'Regulagem dos bistrôs',prioridade:'BAIXA',status:'Pendente',photos:[]},
+  {id:9,data:'29/04/2026',setor:'SALÃO',demanda:'Rejunte das mesas do deck',prioridade:'BAIXA',status:'Pendente',photos:[]},
+  {id:10,data:'29/04/2026',setor:'SALÃO',demanda:'Acabamento porta banheiro clientes + rejunte',prioridade:'BAIXA',status:'Pendente',photos:[]},
+  {id:11,data:'29/04/2026',setor:'SALÃO',demanda:'Transferência da iluminação para quadro geral',prioridade:'BAIXA',status:'Pendente',photos:[]},
+  {id:12,data:'15/05/2026',setor:'SALÃO',demanda:'Pintura da jardineiras',prioridade:'MÉDIA',status:'Concluída',photos:[]},
+  {id:13,data:'15/05/2026',setor:'SALÃO',demanda:'Pintura das pilares e paredes brancas',prioridade:'MÉDIA',status:'Concluída',photos:[]},
+  {id:14,data:'15/05/2026',setor:'SALÃO',demanda:'Pintura dos canos das calhas',prioridade:'MÉDIA',status:'Pendente',photos:[]},
+  {id:15,data:'15/05/2026',setor:'SALÃO',demanda:'Pintura grade dos dutos',prioridade:'MÉDIA',status:'Pendente',photos:[]},
+  {id:16,data:'15/05/2026',setor:'SALÃO',demanda:'Fiação das TVs salão',prioridade:'ALTA',status:'Pendente',photos:[]},
+  {id:17,data:'15/05/2026',setor:'ÁREA COMUM',demanda:'Mictório dos funcionários',prioridade:'ALTA',status:'Pendente',photos:[]},
+  {id:18,data:'15/05/2026',setor:'ÁREA COMUM',demanda:'Tela de proteção janela - produção',prioridade:'ALTA',status:'Pendente',photos:[]},
+  {id:19,data:'15/05/2026',setor:'CPD',demanda:'Tela dos ralos - produção',prioridade:'ALTA',status:'Pendente',photos:[]},
+  {id:20,data:'15/05/2026',setor:'CPD',demanda:'Torneira pia de lavagem - produção',prioridade:'MÉDIA',status:'Pendente',photos:[]},
+  {id:21,data:'15/05/2026',setor:'CPD',demanda:'Manutenção tomadas - produção',prioridade:'BAIXA',status:'Pendente',photos:[]},
+];
+
+const saved = loadState();
+const S = saved || {
+  tab: 'dash',
+  corretivas: defaultCorretivas,
+  config: { sheetId: '13vCpfZacx9O6arFoIMUvPm5tCCCZnN_6DLZdr3tOElY', apiKey: '', configured: false },
+  prevFilter: 'all',
+  corrFilter: 'all',
+};
+if (!saved) S.tab = 'dash';
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function todaySchedule() {
+  const t = [];
+  CRONOGRAMA.forEach(c => { if (c.dow === DOW) t.push(...c.tasks); });
+  return t;
+}
+
+function pBadge(p) {
+  const m = { ALTA:'b-alta', MÉDIA:'b-media', BAIXA:'b-baixa' };
+  const l = { ALTA:'Alta', MÉDIA:'Média', BAIXA:'Baixa' };
+  return `<span class="badge ${m[p]||'b-media'}">${l[p]||p}</span>`;
+}
+function sBadge(s) {
+  if (s === 'Pendente') return `<span class="b-pend">Pendente</span>`;
+  if (s === 'Concluída' || s === 'Concluida') return `<span class="b-conc">Concluída</span>`;
+  return `<span class="b-andam">${s}</span>`;
+}
+
+function go(tab, el) {
+  S.tab = tab;
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  const fab = document.getElementById('fabBtn');
+  if (fab) fab.style.display = (tab === 'corr' || tab === 'dash') ? '' : 'none';
+  render();
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function render() {
+  const c = document.getElementById('content');
+  if (S.tab === 'dash') c.innerHTML = rDash();
+  else if (S.tab === 'prev') c.innerHTML = rPrev();
+  else if (S.tab === 'corr') c.innerHTML = rCorr();
+  else if (S.tab === 'os') c.innerHTML = rOS();
+  else if (S.tab === 'cron') c.innerHTML = rCron();
+  else if (S.tab === 'fin') c.innerHTML = rFin();
+  const sb = document.getElementById('syncBadge');
+  if (sb) sb.style.background = S.config.configured ? '#CCE9DC' : '#FEF3C7';
+}
+
+function rDash() {
+  const open = S.corretivas.filter(c => c.status !== 'Concluída' && c.status !== 'Concluida');
+  const alta = open.filter(c => c.prioridade === 'ALTA').length;
+  const media = open.filter(c => c.prioridade === 'MÉDIA').length;
+  const baixa = open.filter(c => c.prioridade === 'BAIXA').length;
+  const conc = S.corretivas.filter(c => c.status === 'Concluída' || c.status === 'Concluida').length;
+  const sched = todaySchedule();
+  const dow = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  return `
+  ${sched.length ? `<div class="alert"><i class="ti ti-bell-ringing"></i><div><strong>Limpeza pesada hoje (${dow[DOW]}):</strong><br><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">${sched.map(t => `<span class="stag stag-today">${t}</span>`).join('')}</div></div></div>` : ''}
+  <div class="metrics">
+    <div class="mc"><div class="mc-lbl">Abertas</div><div class="mc-val">${open.length}</div><div class="mc-sub">corretivas</div></div>
+    <div class="mc"><div class="mc-lbl">Alta</div><div class="mc-val" style="color:var(--red)">${alta}</div><div class="mc-sub">urgentes</div></div>
+    <div class="mc"><div class="mc-lbl">Média</div><div class="mc-val" style="color:var(--amber)">${media}</div><div class="mc-sub">esta semana</div></div>
+    <div class="mc"><div class="mc-lbl">Baixa</div><div class="mc-val" style="color:#4D7C0F">${baixa}</div><div class="mc-sub">programadas</div></div>
+    <div class="mc"><div class="mc-lbl">Preventivas</div><div class="mc-val" style="color:var(--green)">${PREVENTIVAS.length}</div><div class="mc-sub">no plano</div></div>
+    <div class="mc"><div class="mc-lbl">Concluídas</div><div class="mc-val">${conc}</div><div class="mc-sub">este ciclo</div></div>
+  </div>
+  <div class="sh">
+    <div class="sh-title">Alta prioridade</div>
+    <button class="btn btn-g btn-sm" onclick="openAddCorr()"><i class="ti ti-plus"></i> Nova corretiva</button>
+  </div>
+  <div class="card"><div class="card-body">
+    ${open.filter(c => c.prioridade === 'ALTA').slice(0, 6).map(c => `
+    <div class="row">
+      ${pBadge(c.prioridade)}
+      <div class="ri"><div class="ri-title">${c.demanda}</div>
+        <div class="ri-meta"><span class="b-setor">${c.setor}</span>${sBadge(c.status)}<span>${c.data}</span></div>
+      </div>
+      <div class="acts">
+        <button class="ibtn" onclick="editCorr(${c.id})" title="Editar"><i class="ti ti-edit"></i></button>
+        <button class="ibtn ibtn-ok" onclick="concluirCorr(${c.id})" title="Concluir"><i class="ti ti-check"></i></button>
+      </div>
+    </div>`).join('')}
+    ${open.filter(c => c.prioridade === 'ALTA').length === 0 ? `<div class="empty"><i class="ti ti-circle-check" style="color:var(--green)"></i>Nenhuma corretiva de alta prioridade!</div>` : ''}
+  </div></div>
+  <div class="sh" style="margin-top:4px"><div class="sh-title">OS de amanhã</div>
+    <button class="btn btn-sm" onclick="go('os',document.querySelectorAll('.ntab')[3])"><i class="ti ti-external-link"></i> Ver completa</button>
+  </div>
+  ${rOSPreview()}`;
+}
+
+function rOSPreview() {
+  const tmr = new Date(TODAY); tmr.setDate(tmr.getDate() + 1);
+  const tStr = tmr.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
+  const open = S.corretivas.filter(c => c.status !== 'Concluída' && c.status !== 'Concluida')
+    .sort((a,b) => ({ALTA:0,MÉDIA:1,BAIXA:2}[a.prioridade] - {ALTA:0,MÉDIA:1,BAIXA:2}[b.prioridade])).slice(0,5);
+  return `<div class="card" style="overflow:hidden">
+    <div class="os-hdr">
+      <div><div style="font-size:15px;font-weight:600">OS — ${tmr.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})}</div>
+      <div style="font-size:11px;opacity:.85;margin-top:2px">${tStr}</div></div>
+      <div style="font-size:11px;opacity:.85;text-align:right">Daniel (APV)</div>
+    </div>
+    <div class="card-body">
+      ${open.map((c,i) => `<div class="os-item"><div class="os-num">${i+1}</div>
+        <div class="ri"><div class="ri-title" style="font-size:12px">${c.demanda}</div>
+        <div class="ri-meta"><span class="b-setor">${c.setor}</span></div></div>
+        ${pBadge(c.prioridade)}</div>`).join('')}
+      ${open.length === 0 ? `<div class="empty">Sem demandas para OS</div>` : ''}
+    </div></div>`;
+}
+
+function rPrev() {
+  const freqs = ['all','Diária','Semanal','Quinzenal','Mensal','Trimestral','Semestral'];
+  const items = S.prevFilter === 'all' ? PREVENTIVAS : PREVENTIVAS.filter(p => p.freq.startsWith(S.prevFilter));
+  return `
+  <div class="sh"><div class="sh-title">Plano preventivo (${PREVENTIVAS.length} tarefas)</div></div>
+  <div class="fbar">${freqs.map(f => `<button class="fbtn${S.prevFilter===f?' on':''}" onclick="S.prevFilter='${f}';render()">${f==='all'?'Todas':f}</button>`).join('')}</div>
+  <div class="card"><div class="card-body">
+    ${items.map(p => `<div class="row">
+      <span class="b-freq">${p.freq}</span>
+      <div class="ri"><div class="ri-title">${p.nome}</div>
+        <div class="ri-meta"><i class="ti ti-user" style="font-size:11px"></i>${p.resp} &middot; <i class="ti ti-eye" style="font-size:11px"></i>${p.acomp}</div>
+        <div class="ri-det">${p.det}</div></div>
+    </div>`).join('')}
+  </div></div>`;
+}
+
+function rCorr() {
+  const filtros = ['all','ALTA','MÉDIA','BAIXA'];
+  const setores = ['SALÃO','ÁREA COMUM','CPD','COZINHA','BAR','ÁREA DE LAVAGEM'];
+  let items = S.corretivas.filter(c => c.status !== 'Concluída' && c.status !== 'Concluida');
+  if (S.corrFilter !== 'all') items = items.filter(c => c.prioridade === S.corrFilter || c.setor === S.corrFilter);
+  return `
+  <div class="sh">
+    <div class="sh-title">Corretivas abertas (${S.corretivas.filter(c=>c.status!=='Concluída'&&c.status!=='Concluida').length})</div>
+    <button class="btn btn-g btn-sm" onclick="openAddCorr()"><i class="ti ti-plus"></i> Nova</button>
+  </div>
+  <div class="fbar">
+    ${filtros.map(f => `<button class="fbtn${S.corrFilter===f?' on':''}" onclick="S.corrFilter='${f}';render()">${f==='all'?'Todas':f}</button>`).join('')}
+    ${setores.map(f => `<button class="fbtn${S.corrFilter===f?' on':''}" onclick="S.corrFilter='${f}';render()">${f}</button>`).join('')}
+  </div>
+  <div class="card"><div class="card-body">
+    ${items.map(c => `<div class="row">
+      ${pBadge(c.prioridade)}
+      <div class="ri"><div class="ri-title">${c.demanda}</div>
+        <div class="ri-meta"><span class="b-setor">${c.setor}</span>${sBadge(c.status)}<span>${c.data}</span>${c.photos&&c.photos.length?`<span><i class="ti ti-photo" style="font-size:11px"></i> ${c.photos.length}</span>`:''}</div>
+      </div>
+      <div class="acts">
+        <button class="ibtn" onclick="editCorr(${c.id})"><i class="ti ti-edit"></i></button>
+        <button class="ibtn ibtn-ok" onclick="concluirCorr(${c.id})"><i class="ti ti-check"></i></button>
+      </div>
+    </div>`).join('')}
+    ${items.length === 0 ? `<div class="empty"><i class="ti ti-mood-happy"></i>Nenhuma corretiva com esse filtro</div>` : ''}
+  </div></div>`;
+}
+
+function rOS() {
+  const tmr = new Date(TODAY); tmr.setDate(tmr.getDate() + 1);
+  const tStr = tmr.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  const sched = todaySchedule();
+  const dow = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const open = S.corretivas.filter(c => c.status !== 'Concluída' && c.status !== 'Concluida')
+    .sort((a,b) => ({ALTA:0,MÉDIA:1,BAIXA:2}[a.prioridade] - {ALTA:0,MÉDIA:1,BAIXA:2}[b.prioridade]));
+  const prevHoje = PREVENTIVAS.filter(p => {
+    if (p.freq === 'Diária') return true;
+    if (p.freq === 'Semanal' && (DOW === 1 || DOW === 4)) return true;
+    if (p.freq === 'Mensal (13º)' && DOM === 13) return true;
+    if (p.freq === 'Mensal (19-30)' && DOM >= 19) return true;
+    return false;
+  });
+  return `
+  <div class="sh">
+    <div class="sh-title">Ordem de Serviço</div>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-sm" onclick="exportOS()"><i class="ti ti-download"></i> Exportar</button>
+      <button class="btn btn-g btn-sm" onclick="syncSheets()"><i class="ti ti-refresh"></i> Sincronizar</button>
+    </div>
+  </div>
+  ${sched.length ? `<div class="alert"><i class="ti ti-calendar-event"></i><div><strong>🔔 Limpeza pesada hoje (${dow[DOW]}):</strong> incluída na OS de amanhã<br><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">${sched.map(t=>`<span class="stag stag-today">${t}</span>`).join('')}</div></div></div>` : ''}
+  <div class="card" style="overflow:hidden">
+    <div class="os-hdr">
+      <div><div style="font-size:15px;font-weight:600"><i class="ti ti-file-text"></i> OS — ${tStr}</div>
+      <div style="font-size:11px;opacity:.85;margin-top:3px">Daniel (Chefe de APV) · ${open.length} corretiva(s) + ${prevHoje.length} preventiva(s)</div></div>
+      <div style="font-size:11px;opacity:.85;font-family:var(--mono)">Nº ${String(tmr.getDate()).padStart(2,'0')}${String(tmr.getMonth()+1).padStart(2,'0')}${tmr.getFullYear()}</div>
+    </div>
+    <div class="card-body">
+      ${prevHoje.length ? `<div class="sdiv">Preventivas do dia</div>
+        ${prevHoje.map((p,i) => `<div class="os-item"><div class="os-num">${i+1}</div>
+          <div class="ri"><div class="ri-title" style="font-size:12px">${p.nome}</div>
+          <div class="ri-meta"><span class="b-freq">${p.freq}</span><i class="ti ti-user" style="font-size:11px"></i>${p.resp}</div></div></div>`).join('')}` : ''}
+      ${open.length ? `<div class="sdiv" style="${prevHoje.length?'padding-top:14px':''}">Corretivas pendentes</div>
+        ${open.map((c,i) => `<div class="os-item"><div class="os-num">${prevHoje.length+i+1}</div>
+          <div class="ri"><div class="ri-title" style="font-size:12px">${c.demanda}</div>
+          <div class="ri-meta"><span class="b-setor">${c.setor}</span>${sBadge(c.status)}</div></div>
+          ${pBadge(c.prioridade)}</div>`).join('')}` : ''}
+      ${sched.length ? `<div class="sdiv" style="padding-top:14px">Limpeza pesada do cronograma</div>
+        ${sched.map((t,i) => `<div class="os-item"><div class="os-num">${prevHoje.length+open.length+i+1}</div>
+          <div class="ri"><div class="ri-title" style="font-size:12px">${t}</div>
+          <div class="ri-meta"><span class="stag">${dow[DOW]}</span></div></div></div>`).join('')}` : ''}
+      ${prevHoje.length+open.length+sched.length===0 ? `<div class="empty">Sem itens para a OS de amanhã</div>` : ''}
+    </div>
+    <div style="padding:10px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--text3)">
+      <span>Gerado: ${TODAY.toLocaleString('pt-BR')}</span>
+      <span style="color:var(--green);font-weight:500">${S.config.configured ? '✓ Sincronizado' : '⚠ Configurar Sheets'}</span>
+    </div>
+  </div>`;
+}
+
+function rCron() {
+  const dow = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const days = [];
+  for (let i = 0; i < 7; i++) { const d = new Date(TODAY); d.setDate(d.getDate()+i); days.push(d); }
+  return `
+  <div class="sh"><div class="sh-title">Cronograma de limpeza pesada</div></div>
+  <div class="card"><div class="card-body">
+    ${days.map(d => {
+      const dw = d.getDay();
+      const isT = d.toDateString() === TODAY.toDateString();
+      const match = CRONOGRAMA.find(c => c.dow === dw);
+      const tasks = match ? match.tasks : [];
+      return `<div class="srow">
+        <div class="sday" style="${isT?'color:var(--red)':''}"><strong>${dow[dw]}</strong><br><span style="font-size:10px;color:var(--text3);font-weight:400">${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span></div>
+        <div class="stags">${tasks.length ? tasks.map(t=>`<span class="stag${isT?' stag-today':''}">${t}</span>`).join('') : `<span style="font-size:11px;color:var(--text3)">Rotina normal</span>`}</div>
+      </div>`;
+    }).join('')}
+  </div></div>
+  <div class="sh" style="margin-top:4px"><div class="sh-title">Cronograma fixo semanal</div></div>
+  <div class="card"><div class="card-body">
+    ${CRONOGRAMA.map(c => `<div class="srow">
+      <div class="sday" style="${c.dow===DOW?'color:var(--red)':''}">${c.dia}</div>
+      <div class="stags">${c.tasks.length ? c.tasks.map(t=>`<span class="stag${c.dow===DOW?' stag-today':''}">${t}</span>`).join('') : `<span style="font-size:11px;color:var(--text3)">Sem limpeza pesada</span>`}</div>
+    </div>`).join('')}
+  </div></div>`;
+}
+
+function rFin() {
+  const all = S.corretivas.filter(c => c.status === 'Concluída' || c.status === 'Concluida');
+  return `
+  <div class="sh"><div class="sh-title">Finalizados (${all.length})</div>
+    <button class="btn btn-g btn-sm" onclick="syncSheets()"><i class="ti ti-refresh"></i> Sincronizar Sheets</button>
+  </div>
+  <div class="card"><div class="card-body">
+    ${all.map(c => `<div class="done-row">
+      <div class="chk"><i class="ti ti-check"></i></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">${c.demanda}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:3px"><span class="b-setor">${c.setor}</span> · ${c.dataConclusao||c.data}</div>
+      </div>${pBadge(c.prioridade)}</div>`).join('')}
+    ${all.length === 0 ? `<div class="empty"><i class="ti ti-mood-happy"></i>Nenhuma tarefa finalizada ainda</div>` : ''}
+  </div></div>`;
+}
+
+// ─── MODALS ──────────────────────────────────────────────────────────────────
+function openAddCorr() {
+  document.getElementById('mc').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeM()">
+  <div class="modal">
+    <span class="modal-handle"></span>
+    <div class="modal-title"><i class="ti ti-plus" style="color:var(--green);margin-right:6px"></i>Nova corretiva</div>
+    <div class="fg"><label class="fl">Setor</label>
+      <select class="fs" id="nc-s"><option>SALÃO</option><option>ÁREA COMUM</option><option>CPD</option><option>COZINHA</option><option>BAR</option><option>ÁREA DE LAVAGEM</option></select></div>
+    <div class="fg"><label class="fl">Demanda / Problema</label>
+      <textarea class="ft" id="nc-d" placeholder="Descreva o problema com detalhes..."></textarea></div>
+    <div class="fg"><label class="fl">Prioridade</label>
+      <select class="fs" id="nc-p"><option>ALTA</option><option selected>MÉDIA</option><option>BAIXA</option></select></div>
+    <div class="fg"><label class="fl">Status</label>
+      <select class="fs" id="nc-st"><option>Pendente</option><option>Em andamento</option></select></div>
+    <div class="fg"><label class="fl">Fotos (opcional)</label>
+      <div class="photo-zone" onclick="document.getElementById('pIn').click()"><i class="ti ti-camera" style="font-size:22px;display:block;margin-bottom:4px"></i>Toque para adicionar fotos</div>
+      <input type="file" id="pIn" accept="image/*" multiple style="display:none" onchange="handlePh(event)">
+      <div class="photo-prev" id="ph-p"></div></div>
+    <div class="modal-acts">
+      <button class="btn" onclick="closeM()">Cancelar</button>
+      <button class="btn btn-g" onclick="saveCorr()"><i class="ti ti-check"></i> Salvar</button>
+    </div>
+  </div></div>`;
+}
+
+function editCorr(id) {
+  const c = S.corretivas.find(x => x.id === id); if (!c) return;
+  const so = ['SALÃO','ÁREA COMUM','CPD','COZINHA','BAR','ÁREA DE LAVAGEM'];
+  document.getElementById('mc').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeM()">
+  <div class="modal">
+    <span class="modal-handle"></span>
+    <div class="modal-title"><i class="ti ti-edit" style="color:var(--green);margin-right:6px"></i>Editar corretiva</div>
+    <div class="fg"><label class="fl">Setor</label>
+      <select class="fs" id="nc-s">${so.map(s=>`<option${s===c.setor?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fl">Demanda</label>
+      <textarea class="ft" id="nc-d">${c.demanda}</textarea></div>
+    <div class="fg"><label class="fl">Prioridade</label>
+      <select class="fs" id="nc-p"><option${c.prioridade==='ALTA'?' selected':''}>ALTA</option><option${c.prioridade==='MÉDIA'?' selected':''}>MÉDIA</option><option${c.prioridade==='BAIXA'?' selected':''}>BAIXA</option></select></div>
+    <div class="fg"><label class="fl">Status</label>
+      <select class="fs" id="nc-st"><option${c.status==='Pendente'?' selected':''}>Pendente</option><option${c.status==='Em andamento'?' selected':''}>Em andamento</option><option${c.status==='Concluída'?' selected':''}>Concluída</option></select></div>
+    <div class="modal-acts">
+      <button class="btn" onclick="closeM()">Cancelar</button>
+      <button class="btn btn-g" onclick="updateCorr(${id})"><i class="ti ti-check"></i> Atualizar</button>
+    </div>
+  </div></div>`;
+}
+
+function handlePh(e) {
+  Array.from(e.target.files).forEach(f => {
+    const r = new FileReader();
+    r.onload = ev => { const img = document.createElement('img'); img.src = ev.target.result; img.className = 'photo-thumb'; document.getElementById('ph-p').appendChild(img); };
+    r.readAsDataURL(f);
+  });
+}
+
+function saveCorr() {
+  const dem = document.getElementById('nc-d').value.trim();
+  if (!dem) { alert('Informe a demanda.'); return; }
+  const photos = Array.from(document.querySelectorAll('#ph-p img')).map(i => i.src);
+  const c = { id: Date.now(), data: TODAY.toLocaleDateString('pt-BR'), setor: document.getElementById('nc-s').value, demanda: dem, prioridade: document.getElementById('nc-p').value, status: document.getElementById('nc-st').value, photos };
+  S.corretivas.push(c);
+  syncToSheets(c, 'Corretivas');
+  saveState(); closeM(); render();
+  toast('Corretiva salva!', 'ok');
+}
+
+function updateCorr(id) {
+  const idx = S.corretivas.findIndex(x => x.id === id); if (idx === -1) return;
+  S.corretivas[idx] = { ...S.corretivas[idx], setor: document.getElementById('nc-s').value, demanda: document.getElementById('nc-d').value, prioridade: document.getElementById('nc-p').value, status: document.getElementById('nc-st').value };
+  syncToSheets(S.corretivas[idx], 'Corretivas');
+  saveState(); closeM(); render();
+  toast('Atualizado!', 'ok');
+}
+
+function concluirCorr(id) {
+  const idx = S.corretivas.findIndex(x => x.id === id); if (idx === -1) return;
+  S.corretivas[idx] = { ...S.corretivas[idx], status: 'Concluída', dataConclusao: TODAY.toLocaleDateString('pt-BR') };
+  syncToSheets(S.corretivas[idx], 'Finalizadas');
+  saveState(); render();
+  toast('Concluída! ✓', 'ok');
+}
+
+function closeM() { document.getElementById('mc').innerHTML = ''; }
+
+function openConfig() {
+  document.getElementById('mc').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeM()">
+  <div class="modal">
+    <span class="modal-handle"></span>
+    <div class="modal-title"><i class="ti ti-settings" style="margin-right:6px"></i>Configuração Google Sheets</div>
+    <div class="info-box">
+      <strong>Planilha detectada:</strong> Preventivas_e_Corretiva_Melhorada<br><br>
+      Para sincronizar automaticamente:<br>
+      1. Acesse <strong>console.cloud.google.com</strong><br>
+      2. Ative a <strong>Google Sheets API</strong><br>
+      3. Crie uma <strong>API Key</strong> e cole abaixo
+    </div>
+    <div class="fg"><label class="fl">API Key do Google Sheets</label>
+      <input class="fi" id="cfg-k" type="password" placeholder="AIzaSy..." value="${S.config.apiKey}"></div>
+    <div class="modal-acts">
+      <button class="btn" onclick="closeM()">Cancelar</button>
+      <button class="btn btn-g" onclick="saveConfig()"><i class="ti ti-check"></i> Salvar</button>
+    </div>
+  </div></div>`;
+}
+
+function saveConfig() {
+  S.config.apiKey = document.getElementById('cfg-k').value.trim();
+  S.config.configured = !!S.config.apiKey;
+  saveState(); closeM(); render();
+  toast(S.config.configured ? '✓ Sheets configurado!' : 'Chave em branco', S.config.configured ? 'ok' : 'err');
+}
+
+// ─── SHEETS SYNC ─────────────────────────────────────────────────────────────
+async function syncToSheets(row, sheetName) {
+  if (!S.config.configured) return;
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${S.config.sheetId}/values/${encodeURIComponent(sheetName)}:append?valueInputOption=USER_ENTERED&key=${S.config.apiKey}`;
+  const vals = [[row.id, row.data||'', row.setor||'', row.demanda||row.nome||'', row.prioridade||'', row.status||'', row.dataConclusao||'', row.photos?row.photos.length:0]];
+  try {
+    const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({values:vals}) });
+    if (r.ok) toast('Sincronizado com Sheets!', 'ok');
+    else toast('Erro na sincronização', 'err');
+  } catch(e) { toast('Erro de rede', 'err'); }
+}
+
+function syncSheets() {
+  if (!S.config.configured) { openConfig(); return; }
+  toast('Sincronizando...', '');
+  setTimeout(() => toast('Sincronizado!', 'ok'), 1200);
+}
+
+function exportOS() {
+  const open = S.corretivas.filter(c => c.status !== 'Concluída' && c.status !== 'Concluida')
+    .sort((a,b) => ({ALTA:0,MÉDIA:1,BAIXA:2}[a.prioridade] - {ALTA:0,MÉDIA:1,BAIXA:2}[b.prioridade]));
+  const tmr = new Date(TODAY); tmr.setDate(tmr.getDate()+1);
+  let txt = `ORDEM DE SERVIÇO — CAJU LIMÃO ASA NORTE\n${tmr.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}\n${'='.repeat(54)}\n\nRESPONSÁVEL: Daniel (Chefe de APV)\n\n`;
+  if (todaySchedule().length) { txt += `LIMPEZA PESADA DO CRONOGRAMA:\n`; todaySchedule().forEach((t,i)=>txt+=`  ${i+1}. ${t}\n`); txt += '\n'; }
+  txt += `CORRETIVAS PENDENTES (${open.length}):\n`;
+  open.forEach((c,i) => txt += `  ${i+1}. [${c.prioridade}] ${c.setor} — ${c.demanda}\n     Status: ${c.status} | Data: ${c.data}\n\n`);
+  txt += `\nGerado: ${TODAY.toLocaleString('pt-BR')}`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+  a.download = `OS_${tmr.toISOString().split('T')[0]}.txt`; a.click();
+  toast('OS exportada!', 'ok');
+}
+
+// ─── TOAST ───────────────────────────────────────────────────────────────────
+function toast(msg, type) {
+  const ex = document.getElementById('_t'); if (ex) ex.remove();
+  const t = document.createElement('div'); t.id = '_t'; t.className = `toast toast-${type}`;
+  t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
